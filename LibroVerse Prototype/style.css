@@ -1,0 +1,753 @@
+/* ===== Global Background & Fonts ===== */
+body.login-bg,
+body.auth-page {
+  background: radial-gradient(circle at top left, #2b0059, #0b001a);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-card {
+  display: flex;
+  width: 900px;
+  height: 500px;
+  background: rgba(28, 7, 48, 0.95);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(120, 70, 200, 0.3);
+}
+
+.left-section {
+  flex: 1;
+  background: linear-gradient(160deg, #5a1dd8, #3a0078);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+}
+
+.left-section h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.left-section span {
+  color: #ffc8ff;
+}
+
+.left-section p {
+  color: #e1c6ff;
+  font-size: 1rem;
+}
+
+.right-section {
+  flex: 1;
+  background-color: #1c0730;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+}
+
+.right-section2 {
+  flex: 1.2;
+  background-color: #1c0730;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.right-section2 h2 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.right-section h2 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: #2a0a4a;
+  color: white;
+  font-size: 0.95rem;
+}
+
+.input-group input::placeholder {
+  color: #b8a5d3;
+}
+
+/* Eye toggle for login */
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-icon {
+  width: 5px;
+  height:5px;    
+  color: #b8a5d3;
+  transition: color 0.3s ease, filter 0.3s ease;
+}
+
+/* small eye = hidden password */
+.eye-icon.hidden {
+  opacity: 0.7;
+}
+
+/* open eye = visible password */
+.eye-icon.visible {
+  color: #cbb3ff;
+  filter: drop-shadow(0 0 5px rgba(180, 120, 255, 0.6));
+}
+
+.toggle-password:hover .eye-icon {
+  color: #cbb3ff;
+  filter: drop-shadow(0 0 5px rgba(180, 120, 255, 0.6));
+}
+
+.login-btn {
+  background-color: #6C63FF;
+  color: white;
+  font-weight: 600;
+  padding: 12px 0;
+  border: none;
+  border-radius: 8px;
+  width: 300px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #7b72ff;
+}
+
+.signup-text {
+  font-size: 13px;
+  color: #d0b3ff;
+  margin-top: 20px;
+}
+
+.signup-text a {
+  color: #b083ff;
+  text-decoration: none;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+.error-box {
+  background-color: rgba(255, 85, 85, 0.15);
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 15px;
+  width: 300px;
+  text-align: center;
+}
+
+#main-content {
+  display: none;
+}
+
+
+/* ===== REGISTER PAGE (Flipped Layout) ===== */
+.auth-container {
+  display: flex;
+  flex-direction: row-reverse; /* ✅ Flip layout: Join Libroverse on right */
+  width: 850px;
+  height: 480px;
+  background: #1a022c;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.auth-left {
+  flex: 1;
+  background: #2b0059;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px;
+  color: #fff;
+}
+
+.auth-left h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.auth-left p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.auth-right {
+  flex: 1;
+  background: #140021;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 50px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 300px;
+}
+
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2b0059;
+  color: #fff;
+}
+
+.auth-form input::placeholder {
+  color: #b8a8d9;
+}
+
+.btn-auth {
+  width: 100%;
+  background-color: #6C63FF;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.2s ease;
+}
+
+.btn-auth:hover {
+  background-color: #5a52d4;
+}
+
+.auth-form p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.auth-form a {
+  color: #a28bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-form a:hover {
+  text-decoration: underline;
+}
+
+/* ===== SweetAlert Custom Styling for LibroVerse ===== */
+.libroverse-swal {
+  border-radius: 20px !important;
+  box-shadow: 0 0 25px rgba(130, 70, 255, 0.5);
+  font-family: 'Poppins', sans-serif;
+}
+
+.libroverse-swal .swal2-title {
+  color: #c7aaff !important;
+  font-weight: 600 !important;
+  font-size: 1.4rem !important;
+}
+
+.libroverse-swal .swal2-html-container {
+  color: #e0caff !important;
+  font-size: 1rem !important;
+}
+
+.libroverse-btn {
+  background-color: #6C63FF !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 10px 25px !important;
+  transition: background 0.3s ease !important;
+}
+
+.libroverse-btn:hover {
+  background-color: #7b72ff !important;
+}
+
+/* ===========================================================
+   HOMEPAGE DESIGN — Matches Login/Registration Aesthetic
+   =========================================================== */
+
+body.homepage-bg {
+  background: radial-gradient(circle at top left, #2b0059, #0b001a);
+  font-family: 'Poppins', sans-serif;
+  color: #efe6ff;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ===== NAVBAR (LibroVerse Header) ===== */
+.libroverse-nav {
+  background: linear-gradient(90deg, rgba(75, 0, 130, 0.8), rgba(150, 0, 255, 0.6));
+  backdrop-filter: blur(10px);
+  padding: 15px 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(120, 0, 255, 0.15);
+}
+
+.libroverse-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #ff99ff !important;
+  letter-spacing: 0.5px;
+}
+
+.libroverse-brand span {
+  color: #ffb3ff;
+}
+
+.username {
+  color: #e5d4ff;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 18px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px rgba(150, 90, 255, 0.3);
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #a78bfa, #c084fc);
+  transform: scale(1.07);
+  box-shadow: 0 0 18px rgba(200, 120, 255, 0.5);
+}
+
+/* ===== HEADER SECTION ===== */
+.portal-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #e9dcff;
+  text-shadow: 0 0 15px rgba(200, 150, 255, 0.6);
+  margin-bottom: 0.3rem;
+}
+
+.portal-subtitle {
+  font-size: 1.1rem;
+  color: #cdbdff;
+  text-shadow: 0 0 8px rgba(180, 120, 255, 0.3);
+}
+
+
+/* ===== BOOK GRID ===== */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+  padding: 0 10px;
+}
+
+.book-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(120, 50, 255, 0.4);
+  background: rgba(255,255,255,0.08);
+}
+
+.book-card.liked {
+  box-shadow: 0 0 20px rgba(255, 80, 80, 0.8), 0 0 10px rgba(255, 50, 50, 0.6);
+  border: 2px solid rgba(255, 100, 100, 0.8);
+  transform: scale(1.02);
+}
+.book-cover {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.book-info h5 {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.book-info p {
+  color: #bda8e0;
+  font-size: 0.85rem;
+}
+
+/* ===== IMPROVED RECOMMENDATIONS SECTION ===== */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+  padding: 10px;
+}
+
+.rec-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #e9dcff;
+}
+
+.rec-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(120, 50, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rec-thumb {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.rec-info {
+  text-align: center;
+}
+
+.rec-title {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.rec-author {
+  font-size: 0.85rem;
+  color: #bda8e0;
+}
+
+.rec-score {
+  font-size: 0.8rem;
+  color: #a57aff;
+}
+
+
+/* ===== BOOK MODAL — LibroVerse Glass Gradient Theme ===== */
+.modal-content {
+  background: rgba(40, 0, 90, 0.6);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(140, 70, 255, 0.25);
+  color: #efe6ff;
+  overflow: hidden;
+  transition: 0.3s ease-in-out;
+}
+
+.modal-header {
+  background: linear-gradient(135deg, rgba(90, 29, 216, 0.8), rgba(58, 0, 120, 0.8));
+  border-bottom: none;
+  color: #fff;
+  padding: 1rem 1.5rem;
+}
+
+.modal-title {
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #f5e6ff;
+  text-shadow: 0 0 6px rgba(210, 150, 255, 0.5);
+}
+
+.btn-close {
+  filter: invert(1) brightness(90%);
+  opacity: 0.8;
+}
+.btn-close:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.modal-body {
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 0 20px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.modal-cover {
+  width: 170px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(150, 90, 255, 0.35);
+}
+
+.modal-body p {
+  margin: 0.4rem 0;
+  color: #d5c2ff;
+  font-size: 0.95rem;
+}
+
+.modal-body strong {
+  color: #c49fff;
+}
+
+#bookDescription {
+  margin-top: 10px;
+  color: #cebdfd;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.modal-body .btn {
+  border-radius: 10px;
+  padding: 9px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Read Button */
+.modal-body .btn-primary {
+  background: linear-gradient(135deg, #6c63ff, #8b5cf6);
+  border: none;
+  box-shadow: 0 0 12px rgba(130, 80, 255, 0.4);
+  color: #fff;
+}
+.modal-body .btn-primary:hover {
+  background: linear-gradient(135deg, #7b72ff, #a78bfa);
+  transform: scale(1.05);
+}
+
+/* Like Button */
+.modal-body .like-btn {
+  border: 1px solid #b084ff;
+  color: #c7a6ff;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+.modal-body .like-btn:hover {
+  background: rgba(176, 132, 255, 0.15);
+  transform: scale(1.1);
+}
+
+/* Subtle motion when modal opens */
+.modal.fade .modal-dialog {
+  transform: translateY(-20px);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.modal.show .modal-dialog {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ===== LOGOUT MODAL (LibroVerse Theme) ===== */
+.logout-modal {
+  background: rgba(40, 0, 90, 0.6);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: #efe6ff;
+  box-shadow: 0 0 35px rgba(140, 70, 255, 0.25);
+}
+
+.logout-modal .modal-header {
+  background: linear-gradient(135deg, rgba(90, 29, 216, 0.85), rgba(58, 0, 120, 0.85));
+  border-bottom: none;
+  color: #fff;
+  border-radius: 20px 20px 0 0;
+}
+
+.logout-modal .modal-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #f5e6ff;
+}
+
+.logout-modal .modal-body {
+  padding: 1.5rem;
+  font-size: 1rem;
+  color: #d5c2ff;
+}
+
+.logout-modal .modal-footer {
+  border-top: none;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d5c2ff;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.btn-logout-confirm {
+  background: linear-gradient(135deg, #9333ea, #6d28d9);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-logout-confirm:hover {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  transform: scale(1.05);
+}
+
+
+
+/* ===== FOOTER ===== */
+.footer {
+  color: #a998d9;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  padding: 30px 0;
+}
+
+/* ===== LIBROVERSE LOADER ===== */
+#loader {
+  display: none;
+  opacity: 1;
+  transition: opacity 0.1s ease;
+  
+}
+
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, #2b0059, #0b001a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease;
+}
+
+.spinner {
+  border: 5px solid rgba(255, 255, 255, 0.15);
+  border-top: 5px solid #b388ff;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  animation: spin 1.25s linear infinite; /* ⚡ Faster rotation */
+  box-shadow: 0 0 25px rgba(180, 100, 255, 0.6);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 18px;
+  color: #e8d4ff;
+  font-size: 1.1rem;
+  letter-spacing: 0.8px;
+  text-shadow: 0 0 10px rgba(180, 100, 255, 0.6);
+}
+
+.loading-text span {
+  color: #c79aff;
+  font-weight: 600;
+}
+
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(50, 0, 80, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  color: white;
+  font-size: 1.2rem;
+  transition: opacity 0.3s ease;
+}
+
+.spinner {
+  border: 6px solid #fff;
+  border-top: 6px solid #9b59b6;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1.25s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
